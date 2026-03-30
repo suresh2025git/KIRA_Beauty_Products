@@ -1,0 +1,23 @@
+
+# Maven
+target/
+
+# PostgreSQL
+*.sql
+.idea
+# Application properties with sensitive data
+**/application-local.yml
+**/application-dev.yml
+**/application-prod.yml
+
+# Service-specific targets
+api-gateway/target/
+discovery-service/target/
+auth-service/target/
+user-service/target/
+vendor-service/target/
+product-service/target/
+order-service/target/
+payment-service/target/
+review-service/target/
+notification-service/target/

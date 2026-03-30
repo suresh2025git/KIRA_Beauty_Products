@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; background:#f5f5f5; padding:20px;">
+
+<div style="max-width:600px; margin:auto; background:white; padding:30px; border-radius:10px;">
+
+    <div style="text-align:center;">
+        <img src="cid:logoImage" width="120"/>
+        <h2 style="color:#2c3e50;">KIRA Authentication</h2>
+    </div>
+
+    <p>Hello <b>{{name}}</b>,</p>
+
+    <p>Your One-Time Password (OTP) is:</p>
+
+    <div style="text-align:center; margin:30px 0;">
+        <span style="
+            font-size:28px;
+            letter-spacing:6px;
+            padding:10px 20px;
+            border:2px dashed #2c3e50;
+            border-radius:8px;">
+            {{otp}}
+        </span>
+    </div>
+
+    <p>This OTP is valid for <b>5 minutes</b>.</p>
+
+    <p>If you did not request this OTP, please ignore this email.</p>
+
+    <hr>
+
+    <p style="font-size:12px;color:gray;">
+        KIRA Security Team
+    </p>
+
+</div>
+
+</body>
+</html>

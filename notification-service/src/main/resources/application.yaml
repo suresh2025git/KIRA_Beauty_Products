@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: notification-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/kira_notification
+
+  cloud:
+    inetutils:
+      preferred-networks:
+        - 10.
+      ignored-interfaces:
+        - vEthernet.*
+        - docker.*
+        - veth.*
+        - br-.*
+
+  kafka:
+    bootstrap-servers: 10.10.20.180:9092
+
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "*"
+
+#        # 🔥 CRITICAL FIX for your ClassNotFoundException
+#        spring.json.value.default.type: com.kira.notification.event.OtpEvent
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  address: 0.0.0.0
+  port: 6005
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://10.10.21.174:8761/eureka/
+
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.cloud.client.ip-address}:${server.port}
+
+jwt:
+  secret: ${JWT_SECRET}
+
+twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID}
+    auth-token: ${TWILIO_AUTH_TOKEN}
+    phone-number: ${TWILIO_PHONE_NUMBER}
